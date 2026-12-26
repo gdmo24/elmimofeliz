@@ -37,5 +37,17 @@ tabla = pd.DataFrame(filas, columns=[      # cada fila de "filas" será una fila
 # Quitamos las columnas que no nos sirven: la empresa del puerto y la vacía
 tabla = tabla.drop(columns=["consignatario", "vacia"])
 
+# Separamos el horario en dos columnas: entrada y salida
+tabla[["entrada", "salida"]] = tabla["horario"].str.split("<br>", expand=True)
+
+# Separamos el barco en tres columnas: buque, bandera y naviera
+tabla[["buque", "bandera", "naviera"]] = tabla["barco"].str.split("<br>", expand=True)
+
+# Separamos el tamaño en gt y eslora (solo nos interesa el gt, para saber si es de lujo)
+tabla[["gt", "eslora"]] = tabla["tamano"].str.split("</br>", expand=True)
+
+# Nos quedamos solo con las columnas que nos importan (la eslora, la bandera y la ruta se van)
+tabla = tabla[["buque", "naviera", "pasajeros", "gt", "entrada", "salida"]]
+
 # Mostramos la tabla en pantalla
 print(tabla)
