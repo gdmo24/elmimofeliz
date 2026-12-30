@@ -3,11 +3,12 @@
 #  Pide el mes actual y el siguiente, y se queda solo con los barcos que están por venir
 # ============================================
 
-import requests                    # librería para hacer peticiones a páginas web
-import pandas as pd                # librería para trabajar con tablas
-from datetime import date          # herramienta de Python para saber la fecha de hoy
+from datetime import date  # herramienta de Python para saber la fecha de hoy
 
-import config                      # nuestro archivo config.py, con las direcciones y valores
+import pandas as pd  # librería para trabajar con tablas
+import requests  # librería para hacer peticiones a páginas web
+
+import config  # nuestro archivo config.py, con las direcciones y valores
 
 # --- 1. Calculamos qué meses hay que pedir ---
 hoy = date.today()                 # la fecha de hoy, por ejemplo 30/12/2026
